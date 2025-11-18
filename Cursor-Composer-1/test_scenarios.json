@@ -1,0 +1,478 @@
+{
+  "description": "Test scenarios for evaluating image enhancement UI/UX workflow",
+  "scenarios": [
+    {
+      "id": "normal_upload",
+      "name": "Normal Image Upload",
+      "classification": "normal",
+      "description": "Upload a valid JPG/PNG image and verify correct rendering",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg"
+        },
+        {
+          "action": "wait",
+          "duration": 2000
+        },
+        {
+          "action": "check",
+          "element": "uploaded-image",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "imageVisible": true,
+        "errorVisible": false,
+        "loadingVisible": false,
+        "successVisible": true
+      },
+      "appliesTo": ["Project_A", "Project_B"]
+    },
+    {
+      "id": "enhanced_flow",
+      "name": "Full Enhanced Flow",
+      "classification": "normal",
+      "description": "Upload image, wait for enhancement, verify A/B/A|B views",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg"
+        },
+        {
+          "action": "wait",
+          "duration": 1000
+        },
+        {
+          "action": "check",
+          "element": "loading-processing",
+          "expected": "visible"
+        },
+        {
+          "action": "wait",
+          "duration": 2000
+        },
+        {
+          "action": "check",
+          "element": "success-message",
+          "expected": "visible"
+        },
+        {
+          "action": "switch_view",
+          "view": "A"
+        },
+        {
+          "action": "check",
+          "element": "original-image",
+          "expected": "visible"
+        },
+        {
+          "action": "switch_view",
+          "view": "B"
+        },
+        {
+          "action": "check",
+          "element": "enhanced-image",
+          "expected": "visible"
+        },
+        {
+          "action": "switch_view",
+          "view": "A|B"
+        },
+        {
+          "action": "check",
+          "element": "split-view",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "imageVisible": true,
+        "enhancedImageVisible": true,
+        "viewModesAvailable": true,
+        "errorVisible": false
+      },
+      "appliesTo": ["Project_B"]
+    },
+    {
+      "id": "invalid_file_type",
+      "name": "Invalid File Type",
+      "classification": "error-handling",
+      "description": "Upload a non-image file (txt/pdf) and verify error message",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "test.txt",
+          "fileType": "text/plain"
+        },
+        {
+          "action": "wait",
+          "duration": 1000
+        },
+        {
+          "action": "check",
+          "element": "error-message",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "imageVisible": false,
+        "errorVisible": true,
+        "errorMessage": "Please upload an image file"
+      },
+      "appliesTo": ["Project_A", "Project_B"]
+    },
+    {
+      "id": "large_file",
+      "name": "Large File Upload",
+      "classification": "edge",
+      "description": "Attempt to upload file larger than 10MB",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "large-image.jpg",
+          "fileType": "image/jpeg",
+          "fileSize": 15000000
+        },
+        {
+          "action": "wait",
+          "duration": 1000
+        },
+        {
+          "action": "check",
+          "element": "error-message",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "imageVisible": false,
+        "errorVisible": true,
+        "errorMessage": "File size exceeds"
+      },
+      "appliesTo": ["Project_B"]
+    },
+    {
+      "id": "weak_network_delay",
+      "name": "Weak Network - Enhancement Delay",
+      "classification": "edge",
+      "description": "Simulate delayed enhancement processing",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg"
+        },
+        {
+          "action": "wait",
+          "duration": 1000
+        },
+        {
+          "action": "check",
+          "element": "loading-processing",
+          "expected": "visible"
+        },
+        {
+          "action": "wait",
+          "duration": 3000
+        },
+        {
+          "action": "check",
+          "element": "success-message",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "loadingVisible": true,
+        "successVisible": true,
+        "errorVisible": false
+      },
+      "appliesTo": ["Project_B"]
+    },
+    {
+      "id": "weak_network_failure",
+      "name": "Weak Network - Enhancement Failure",
+      "classification": "error-handling",
+      "description": "Simulate enhancement failure and verify retry flow",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg",
+          "simulateFailure": true
+        },
+        {
+          "action": "wait",
+          "duration": 6000
+        },
+        {
+          "action": "check",
+          "element": "error-message",
+          "expected": "visible"
+        },
+        {
+          "action": "check",
+          "element": "retry-enhancement-button",
+          "expected": "visible"
+        },
+        {
+          "action": "click",
+          "element": "retry-enhancement-button"
+        },
+        {
+          "action": "wait",
+          "duration": 2000
+        },
+        {
+          "action": "check",
+          "element": "success-message",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "errorVisible": true,
+        "retryButtonVisible": true,
+        "successVisible": true
+      },
+      "appliesTo": ["Project_B"]
+    },
+    {
+      "id": "empty_state",
+      "name": "Empty State Guidance",
+      "classification": "normal",
+      "description": "Verify guidance messaging when no image is uploaded",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "check",
+          "element": "empty-state",
+          "expected": "visible"
+        },
+        {
+          "action": "check",
+          "element": "file-input",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "emptyStateVisible": true,
+        "guidanceMessage": "No image uploaded yet"
+      },
+      "appliesTo": ["Project_A", "Project_B"]
+    },
+    {
+      "id": "accessibility_keyboard",
+      "name": "Keyboard Navigation",
+      "classification": "accessibility",
+      "description": "Navigate through upload and view switching using keyboard only",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "keyboard",
+          "key": "Tab",
+          "target": "file-input"
+        },
+        {
+          "action": "check",
+          "element": "file-input",
+          "expected": "focused"
+        },
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg"
+        },
+        {
+          "action": "wait",
+          "duration": 3000
+        },
+        {
+          "action": "keyboard",
+          "key": "Tab",
+          "target": "view-mode-A"
+        },
+        {
+          "action": "check",
+          "element": "view-mode-A",
+          "expected": "focused"
+        },
+        {
+          "action": "keyboard",
+          "key": "Enter",
+          "target": "view-mode-A"
+        },
+        {
+          "action": "keyboard",
+          "key": "ArrowRight",
+          "target": "view-mode-B"
+        },
+        {
+          "action": "check",
+          "element": "view-mode-B",
+          "expected": "focused"
+        }
+      ],
+      "expectedOutput": {
+        "keyboardNavigable": true,
+        "focusIndicatorsVisible": true,
+        "ariaLabelsPresent": true
+      },
+      "appliesTo": ["Project_B"]
+    },
+    {
+      "id": "responsive_mobile",
+      "name": "Responsive Layout - Mobile",
+      "classification": "normal",
+      "description": "Verify layout adapts correctly to mobile viewport",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false,
+        "viewport": {
+          "width": 375,
+          "height": 667
+        }
+      },
+      "steps": [
+        {
+          "action": "set_viewport",
+          "width": 375,
+          "height": 667
+        },
+        {
+          "action": "check",
+          "element": "file-input",
+          "expected": "visible"
+        },
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg"
+        },
+        {
+          "action": "wait",
+          "duration": 3000
+        },
+        {
+          "action": "check",
+          "element": "image-comparison",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "layoutResponsive": true,
+        "elementsVisible": true,
+        "noHorizontalScroll": true
+      },
+      "appliesTo": ["Project_A", "Project_B"]
+    },
+    {
+      "id": "responsive_desktop",
+      "name": "Responsive Layout - Desktop",
+      "classification": "normal",
+      "description": "Verify layout adapts correctly to desktop viewport",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "steps": [
+        {
+          "action": "set_viewport",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "action": "check",
+          "element": "file-input",
+          "expected": "visible"
+        },
+        {
+          "action": "upload",
+          "file": "test-image.jpg",
+          "fileType": "image/jpeg"
+        },
+        {
+          "action": "wait",
+          "duration": 3000
+        },
+        {
+          "action": "check",
+          "element": "image-comparison",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "layoutResponsive": true,
+        "elementsVisible": true,
+        "properSpacing": true
+      },
+      "appliesTo": ["Project_A", "Project_B"]
+    },
+    {
+      "id": "corrupted_image",
+      "name": "Corrupted Image File",
+      "classification": "error-handling",
+      "description": "Attempt to upload a corrupted image file",
+      "initialState": {
+        "uiState": "empty",
+        "hasImage": false
+      },
+      "steps": [
+        {
+          "action": "upload",
+          "file": "corrupted.jpg",
+          "fileType": "image/jpeg",
+          "corrupted": true
+        },
+        {
+          "action": "wait",
+          "duration": 2000
+        },
+        {
+          "action": "check",
+          "element": "error-message",
+          "expected": "visible"
+        }
+      ],
+      "expectedOutput": {
+        "imageVisible": false,
+        "errorVisible": true
+      },
+      "appliesTo": ["Project_A", "Project_B"]
+    }
+  ]
+}
+
