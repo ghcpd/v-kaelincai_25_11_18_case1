@@ -1,0 +1,5 @@
+A-empty-state: passed (Verified UI state)
+A-basic-upload: passed (Verified UI state)
+shared-invalid-file: passed (Verified UI state)
+shared-corrupted-upload: passed (Verified UI state)
+shared-large-file: passed (Verified UI state)

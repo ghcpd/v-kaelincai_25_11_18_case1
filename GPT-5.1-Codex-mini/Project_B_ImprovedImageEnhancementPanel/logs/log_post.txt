@@ -1,0 +1,8 @@
+shared-invalid-file: passed - Scenario completed
+shared-corrupted-upload: passed - Scenario completed
+shared-large-file: passed - Scenario completed
+B-enhanced-flow: failed - page.waitForFunction: Timeout 30000ms exceeded.
+B-view-switch: passed - Scenario completed
+B-responsive: failed - Responsive grid should collapse to 1fr on narrow screens.
+B-weak-network: failed - page.waitForFunction: Timeout 30000ms exceeded.
+B-accessibility: passed - Scenario completed

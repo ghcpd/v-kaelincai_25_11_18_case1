@@ -1,0 +1,106 @@
+{
+  "metrics": {
+    "total": 8,
+    "passed": 5,
+    "failed": 3,
+    "accessibilityCoverage": 1,
+    "accessibilityPassed": 1
+  },
+  "details": [
+    {
+      "id": "shared-invalid-file",
+      "type": "invalid-upload",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "only image",
+        "previewHidden": true
+      },
+      "status": "passed",
+      "message": "Scenario completed"
+    },
+    {
+      "id": "shared-corrupted-upload",
+      "type": "corrupted-upload",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "render failure",
+        "retryAvailable": true
+      },
+      "status": "passed",
+      "message": "Scenario completed"
+    },
+    {
+      "id": "shared-large-file",
+      "type": "large-file",
+      "classification": "edge",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "10 mb",
+        "previewHidden": true
+      },
+      "status": "passed",
+      "message": "Scenario completed"
+    },
+    {
+      "id": "B-enhanced-flow",
+      "type": "improved-upload",
+      "classification": "normal",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "enhancement ready",
+        "viewMode": "A"
+      },
+      "status": "failed",
+      "message": "page.waitForFunction: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "B-view-switch",
+      "type": "view-switch",
+      "classification": "normal",
+      "expected": {
+        "outputFormat": "JSON",
+        "splitRatio": 70,
+        "sliderLabel": "Split ratio"
+      },
+      "status": "passed",
+      "message": "Scenario completed"
+    },
+    {
+      "id": "B-responsive",
+      "type": "responsive",
+      "classification": "edge",
+      "expected": {
+        "outputFormat": "JSON",
+        "gridColumns": "1fr"
+      },
+      "status": "failed",
+      "message": "Responsive grid should collapse to 1fr on narrow screens."
+    },
+    {
+      "id": "B-weak-network",
+      "type": "weak-network",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "errorMessage": "Simulated weak network",
+        "retryFlow": true
+      },
+      "status": "failed",
+      "message": "page.waitForFunction: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "B-accessibility",
+      "type": "accessibility",
+      "classification": "accessibility",
+      "expected": {
+        "outputFormat": "JSON",
+        "dropzoneFocus": true,
+        "sliderLabel": "Split ratio"
+      },
+      "status": "passed",
+      "message": "Scenario completed"
+    }
+  ]
+}
