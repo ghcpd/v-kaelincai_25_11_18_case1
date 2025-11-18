@@ -1,0 +1,13 @@
+{
+  "name": "project-a-baseline-image-panel",
+  "version": "1.0.0",
+  "description": "Baseline image upload and display panel with automated testing",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

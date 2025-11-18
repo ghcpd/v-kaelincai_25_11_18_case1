@@ -1,0 +1,560 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Comprehensive test scenarios for image enhancement UI/UX evaluation",
+    "categories": ["normal", "edge", "error-handling", "accessibility", "weak-network"]
+  },
+  "scenarios": [
+    {
+      "id": "scenario_001",
+      "name": "Normal Image Upload - JPG",
+      "category": "normal",
+      "description": "Upload a valid JPG image and verify it displays correctly",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/jpeg",
+          "file_size_kb": 500,
+          "file_name": "test_image.jpg"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "original_image_visible": true,
+          "enhanced_image_visible": false,
+          "comparison_view_available": false,
+          "error_message": null
+        },
+        "project_b": {
+          "original_image_visible": true,
+          "enhanced_image_visible": true,
+          "comparison_view_available": true,
+          "view_modes": ["A", "B", "A|B"],
+          "loading_indicator_shown": true,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "id": "scenario_002",
+      "name": "Normal Image Upload - PNG",
+      "category": "normal",
+      "description": "Upload a valid PNG image with transparency and verify handling",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/png",
+          "file_size_kb": 800,
+          "file_name": "test_image.png"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "original_image_visible": true,
+          "enhanced_image_visible": false,
+          "comparison_view_available": false
+        },
+        "project_b": {
+          "original_image_visible": true,
+          "enhanced_image_visible": true,
+          "comparison_view_available": true,
+          "view_modes": ["A", "B", "A|B"],
+          "loading_indicator_shown": true
+        }
+      }
+    },
+    {
+      "id": "scenario_003",
+      "name": "View Mode Switching - A/B/A|B",
+      "category": "normal",
+      "description": "Upload image and switch between all view modes in Project B",
+      "initial_state": {
+        "uploaded_image": "test_image.jpg",
+        "view_mode": "A",
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/jpeg",
+          "file_size_kb": 500,
+          "file_name": "test_image.jpg"
+        },
+        {
+          "step": 2,
+          "action": "click_view_button",
+          "view_mode": "B"
+        },
+        {
+          "step": 3,
+          "action": "click_view_button",
+          "view_mode": "A|B"
+        },
+        {
+          "step": 4,
+          "action": "click_view_button",
+          "view_mode": "A"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "view_switching_available": false
+        },
+        "project_b": {
+          "view_mode_changes": ["A", "B", "A|B", "A"],
+          "active_button_highlighted": true,
+          "correct_image_displayed": true,
+          "split_comparison_functional": true
+        }
+      }
+    },
+    {
+      "id": "scenario_004",
+      "name": "Invalid File Type - TXT",
+      "category": "error-handling",
+      "description": "Attempt to upload a non-image file and verify error handling",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "text/plain",
+          "file_size_kb": 10,
+          "file_name": "test_document.txt"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "original_image_visible": false,
+          "error_message": "Please upload a valid image file (JPG, PNG, GIF, WEBP)",
+          "upload_button_enabled": true
+        },
+        "project_b": {
+          "original_image_visible": false,
+          "enhanced_image_visible": false,
+          "error_message": "Please upload a valid image file (JPG, PNG, GIF, WEBP)",
+          "error_styling": "red or warning color",
+          "upload_button_enabled": true
+        }
+      }
+    },
+    {
+      "id": "scenario_005",
+      "name": "Invalid File Type - PDF",
+      "category": "error-handling",
+      "description": "Attempt to upload a PDF file and verify error handling",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "application/pdf",
+          "file_size_kb": 200,
+          "file_name": "document.pdf"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "error_message": "Please upload a valid image file (JPG, PNG, GIF, WEBP)",
+          "original_image_visible": false
+        },
+        "project_b": {
+          "error_message": "Please upload a valid image file (JPG, PNG, GIF, WEBP)",
+          "original_image_visible": false,
+          "enhanced_image_visible": false
+        }
+      }
+    },
+    {
+      "id": "scenario_006",
+      "name": "Oversized File Upload",
+      "category": "edge",
+      "description": "Upload a file larger than 10MB and verify size validation",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/jpeg",
+          "file_size_kb": 15000,
+          "file_name": "large_image.jpg"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "error_message": "File size must be less than 10MB",
+          "original_image_visible": false
+        },
+        "project_b": {
+          "error_message": "File size must be less than 10MB",
+          "original_image_visible": false,
+          "enhanced_image_visible": false,
+          "upload_button_enabled": true
+        }
+      }
+    },
+    {
+      "id": "scenario_007",
+      "name": "Corrupted Image Upload",
+      "category": "error-handling",
+      "description": "Upload a corrupted image file and verify error handling",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/jpeg",
+          "file_size_kb": 100,
+          "file_name": "corrupted.jpg",
+          "is_corrupted": true
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "error_message_contains": "Failed to load image",
+          "original_image_visible": false
+        },
+        "project_b": {
+          "error_message_contains": "Failed to load image",
+          "original_image_visible": false,
+          "enhanced_image_visible": false,
+          "retry_button_available": true
+        }
+      }
+    },
+    {
+      "id": "scenario_008",
+      "name": "Weak Network - Enhancement Delay",
+      "category": "weak-network",
+      "description": "Simulate slow network during enhancement and verify loading state",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "network_condition": "slow-3g"
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/jpeg",
+          "file_size_kb": 500,
+          "file_name": "test_image.jpg",
+          "simulate_delay_ms": 3000
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "loading_indicator": false,
+          "original_image_visible": true
+        },
+        "project_b": {
+          "loading_indicator_shown": true,
+          "loading_duration_ms": ">2000",
+          "enhanced_image_eventually_visible": true,
+          "original_image_visible": true,
+          "progress_feedback": true
+        }
+      }
+    },
+    {
+      "id": "scenario_009",
+      "name": "Weak Network - Enhancement Failure and Retry",
+      "category": "weak-network",
+      "description": "Simulate network failure during enhancement, then successful retry",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "network_condition": "offline"
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_type": "image/jpeg",
+          "file_size_kb": 500,
+          "file_name": "test_image.jpg",
+          "simulate_failure": true
+        },
+        {
+          "step": 2,
+          "action": "restore_network"
+        },
+        {
+          "step": 3,
+          "action": "click_retry_button"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "retry_mechanism": false
+        },
+        "project_b": {
+          "initial_error_message": "Enhancement failed",
+          "retry_button_visible": true,
+          "after_retry_enhanced_image_visible": true,
+          "error_cleared": true
+        }
+      }
+    },
+    {
+      "id": "scenario_010",
+      "name": "Empty State Guidance",
+      "category": "normal",
+      "description": "Verify empty state shows helpful guidance message",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "error_message": null
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "observe_initial_state"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "guidance_message_present": true,
+          "upload_button_visible": true
+        },
+        "project_b": {
+          "guidance_message_present": true,
+          "guidance_message_content": "Upload an image to see enhancement",
+          "upload_button_visible": true,
+          "upload_button_prominent": true
+        }
+      }
+    },
+    {
+      "id": "scenario_011",
+      "name": "Keyboard Navigation - Upload Flow",
+      "category": "accessibility",
+      "description": "Navigate and upload using keyboard only (Tab, Enter, Space)",
+      "initial_state": {
+        "uploaded_image": null,
+        "view_mode": null,
+        "input_method": "keyboard"
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "press_tab",
+          "expected_focus": "upload_button"
+        },
+        {
+          "step": 2,
+          "action": "press_enter",
+          "triggers": "file_picker"
+        },
+        {
+          "step": 3,
+          "action": "select_file_via_keyboard",
+          "file_name": "test_image.jpg"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "upload_button_focusable": true,
+          "focus_indicator_visible": true
+        },
+        "project_b": {
+          "upload_button_focusable": true,
+          "view_buttons_focusable": true,
+          "focus_indicator_visible": true,
+          "focus_order_logical": true,
+          "all_controls_keyboard_accessible": true
+        }
+      }
+    },
+    {
+      "id": "scenario_012",
+      "name": "Keyboard Navigation - View Switching",
+      "category": "accessibility",
+      "description": "Switch between A/B/A|B views using keyboard only",
+      "initial_state": {
+        "uploaded_image": "test_image.jpg",
+        "view_mode": "A",
+        "input_method": "keyboard"
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_name": "test_image.jpg"
+        },
+        {
+          "step": 2,
+          "action": "press_tab_to_view_buttons"
+        },
+        {
+          "step": 3,
+          "action": "press_arrow_right",
+          "expected_focus": "button_B"
+        },
+        {
+          "step": 4,
+          "action": "press_enter",
+          "expected_result": "switch_to_B"
+        },
+        {
+          "step": 5,
+          "action": "press_arrow_right",
+          "expected_focus": "button_AB"
+        },
+        {
+          "step": 6,
+          "action": "press_enter",
+          "expected_result": "switch_to_AB"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "view_switching_not_applicable": true
+        },
+        "project_b": {
+          "arrow_key_navigation_works": true,
+          "enter_activates_button": true,
+          "focus_visible_on_buttons": true,
+          "view_mode_changes_correctly": true
+        }
+      }
+    },
+    {
+      "id": "scenario_013",
+      "name": "Screen Reader Compatibility",
+      "category": "accessibility",
+      "description": "Verify all images have alt text and proper ARIA labels",
+      "initial_state": {
+        "uploaded_image": null,
+        "assistive_tech": "screen_reader"
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_name": "test_image.jpg"
+        },
+        {
+          "step": 2,
+          "action": "check_accessibility_attributes"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "original_image_has_alt_text": true,
+          "upload_button_has_label": true
+        },
+        "project_b": {
+          "original_image_has_alt_text": true,
+          "enhanced_image_has_alt_text": true,
+          "view_buttons_have_aria_labels": true,
+          "loading_state_announced": true,
+          "error_messages_announced": true,
+          "comparison_view_described": true
+        }
+      }
+    },
+    {
+      "id": "scenario_014",
+      "name": "Responsive Layout - Mobile",
+      "category": "normal",
+      "description": "Verify layout adapts correctly to mobile viewport (375px width)",
+      "initial_state": {
+        "uploaded_image": null,
+        "viewport": {
+          "width": 375,
+          "height": 667
+        }
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_name": "test_image.jpg"
+        },
+        {
+          "step": 2,
+          "action": "check_layout_structure"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "image_fits_viewport": true,
+          "no_horizontal_scroll": true
+        },
+        "project_b": {
+          "image_fits_viewport": true,
+          "view_buttons_stacked_or_wrapped": true,
+          "no_horizontal_scroll": true,
+          "touch_targets_adequate_size": true,
+          "comparison_slider_touch_friendly": true
+        }
+      }
+    },
+    {
+      "id": "scenario_015",
+      "name": "Responsive Layout - Desktop",
+      "category": "normal",
+      "description": "Verify layout uses available space effectively on desktop (1920px width)",
+      "initial_state": {
+        "uploaded_image": null,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "actions": [
+        {
+          "step": 1,
+          "action": "upload_image",
+          "file_name": "test_image.jpg"
+        },
+        {
+          "step": 2,
+          "action": "check_layout_structure"
+        }
+      ],
+      "expected_output": {
+        "project_a": {
+          "image_centered": true,
+          "reasonable_max_width": true
+        },
+        "project_b": {
+          "panels_well_spaced": true,
+          "images_display_large": true,
+          "controls_easily_accessible": true,
+          "comparison_view_uses_space_effectively": true
+        }
+      }
+    }
+  ]
+}
