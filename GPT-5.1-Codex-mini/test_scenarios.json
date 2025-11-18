@@ -1,0 +1,231 @@
+{
+  "scenarios": [
+    {
+      "id": "A-empty-state",
+      "title": "Baseline empty guidance",
+      "projects": ["A"],
+      "classification": "normal",
+      "type": "baseline-empty",
+      "initialState": "Upload panel rendered with no selection.",
+      "steps": [
+        "Load the baseline UI",
+        "Observe the instruction text inside the preview panel"
+      ],
+      "input": {
+        "format": "JSON",
+        "viewport": {"width": 1200, "height": 800}
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "awaiting image",
+        "emptyMessage": "Upload an image to see the original preview"
+      }
+    },
+    {
+      "id": "A-basic-upload",
+      "title": "Baseline PNG upload",
+      "projects": ["A"],
+      "classification": "normal",
+      "initialState": "Dropzone ready for PNG selection with helper text.",
+      "type": "baseline-upload",
+      "description": "User uploads a valid PNG (Image A).",
+      "steps": [
+        "Open the drop zone",
+        "Select test PNG (PNG file)"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "sample.png",
+        "mime": "image/png"
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "ready",
+        "previewVisible": true
+      }
+    },
+    {
+      "id": "shared-invalid-file",
+      "title": "Invalid file type rejection",
+      "projects": ["A", "B"],
+      "classification": "error-handling",
+      "initialState": "Upload panel awaiting a new file with default state.",
+      "type": "invalid-upload",
+      "description": "Non-image file should trigger validation.",
+      "steps": [
+        "Upload a TXT document",
+        "Expect error message and preview suppression"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "sample.txt",
+        "mime": "text/plain"
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "only image",
+        "previewHidden": true
+      }
+    },
+    {
+      "id": "shared-corrupted-upload",
+      "title": "Corrupted image handling",
+      "projects": ["A", "B"],
+      "classification": "error-handling",
+      "initialState": "Uploader reset between attempts.",
+      "type": "corrupted-upload",
+      "description": "The UI should surface an error when decoding a corrupted JPG.",
+      "steps": [
+        "Upload corrupted.jpg with invalid bytes",
+        "Watch for the render error message"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "corrupted.jpg",
+        "mime": "image/jpeg"
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "render failure",
+        "retryAvailable": true
+      }
+    },
+    {
+      "id": "shared-large-file",
+      "title": "Oversized rejection",
+      "projects": ["A", "B"],
+      "classification": "edge",
+      "initialState": "Uploader shows file size guidance.",
+      "type": "large-file",
+      "description": "Files > 10MB should be rejected before rendering.",
+      "steps": [
+        "Select oversized.jpg (11 MB)",
+        "Ensure that the size error is visible"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "oversized.jpg",
+        "size": ">10MB"
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "10 mb",
+        "previewHidden": true
+      }
+    },
+    {
+      "id": "B-enhanced-flow",
+      "title": "Improved enhancement flow",
+      "projects": ["B"],
+      "classification": "normal",
+      "initialState": "Control panel visible but no upload yet.",
+      "type": "improved-upload",
+      "description": "JPG upload followed by enhancement output (Image B).",
+      "steps": [
+        "Upload sample.jpg",
+        "Wait for the canvas pipeline to finish"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "sample.jpg",
+        "mime": "image/jpeg"
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "enhancement ready",
+        "viewMode": "A"
+      }
+    },
+    {
+      "id": "B-view-switch",
+      "title": "View toggle and split slider",
+      "projects": ["B"],
+      "classification": "normal",
+      "initialState": "View controls available in default A mode.",
+      "type": "view-switch",
+      "description": "Users can toggle between A, B, and the split comparison while moving the slider.",
+      "steps": [
+        "After upload, activate A, B, and A|B tabs",
+        "Move the split slider to 70%"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "sample.png",
+        "sliderValue": 70
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "splitRatio": 70,
+        "sliderLabel": "Split ratio"
+      }
+    },
+    {
+      "id": "B-responsive",
+      "title": "Responsive layout collapse",
+      "projects": ["B"],
+      "classification": "edge",
+      "initialState": "Grid is using multi-column layout before resizing.",
+      "type": "responsive",
+      "description": "The grid collapses into a single column on narrow viewports.",
+      "steps": [
+        "Resize viewport to 520px wide",
+        "Verify the grid template collapses"
+      ],
+      "input": {
+        "format": "JSON",
+        "viewport": {"width": 520, "height": 900}
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "gridColumns": "1fr"
+      }
+    },
+    {
+      "id": "B-weak-network",
+      "title": "Weak network simulation",
+      "projects": ["B"],
+      "classification": "error-handling",
+      "initialState": "The hook is toggled to simulate a slow/failing connection.",
+      "type": "weak-network",
+      "description": "Simulated delay/failure followed by a retry success.",
+      "steps": [
+        "Enable the weak-network hook",
+        "Upload sample.jpg",
+        "Retry after the simulated failure"
+      ],
+      "input": {
+        "format": "JSON",
+        "file": "sample.jpg",
+        "mime": "image/jpeg",
+        "simulation": {"delay": 800, "failOnce": true}
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "errorMessage": "Simulated weak network",
+        "retryFlow": true
+      }
+    },
+    {
+      "id": "B-accessibility",
+      "title": "Keyboard navigation + labels",
+      "projects": ["B"],
+      "classification": "accessibility",
+      "initialState": "Keyboard focus outlines are visible.",
+      "type": "accessibility",
+      "description": "Users should reach the dropzone via Tab and see labeled controls.",
+      "steps": [
+        "Tab twice to focus the drop zone",
+        "Check that the split slider has an aria-label"
+      ],
+      "input": {
+        "format": "JSON",
+        "navigation": "keyboard"
+      },
+      "expected": {
+        "outputFormat": "JSON",
+        "dropzoneFocus": true,
+        "sliderLabel": "Split ratio"
+      }
+    }
+  ]
+}

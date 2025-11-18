@@ -1,0 +1,49 @@
+{
+  "scenarios": [
+    {
+      "id": "A-empty-state",
+      "classification": "normal",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "awaiting image",
+        "emptyMessage": "Upload an image to see the original preview"
+      }
+    },
+    {
+      "id": "A-basic-upload",
+      "classification": "normal",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "ready",
+        "previewVisible": true
+      }
+    },
+    {
+      "id": "shared-invalid-file",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "only image",
+        "previewHidden": true
+      }
+    },
+    {
+      "id": "shared-corrupted-upload",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "render failure",
+        "retryAvailable": true
+      }
+    },
+    {
+      "id": "shared-large-file",
+      "classification": "edge",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "10 mb",
+        "previewHidden": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline Image Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Version A • Baseline Experience</p>
+    <h1>Simple Image Upload &amp; Preview</h1>
+    <p class="lede">Upload a photo to instantly verify the raw file before sharing.</p>
+  </header>
+  <main class="grid">
+    <section class="panel" aria-labelledby="upload-heading">
+      <div class="panel-header">
+        <h2 id="upload-heading">Upload panel</h2>
+        <span class="tag">No processing</span>
+      </div>
+      <p class="helper">Supported formats: JPG, PNG, WebP. Max size: 10 MB.</p>
+      <label class="dropzone" for="file-input" tabindex="0">
+        <span>Drop a file or browse</span>
+        <input type="file" id="file-input" accept="image/*" aria-describedby="upload-helper" />
+      </label>
+      <p id="upload-helper" class="helper">Use keyboard focus + Enter to open file picker.</p>
+      <button id="status-reset" class="ghost" type="button">Reset view</button>
+    </section>
+
+    <section class="panel" aria-live="polite" aria-atomic="true">
+      <div class="panel-header">
+        <h2>Preview panel</h2>
+        <span class="tag secondary">Raw output</span>
+      </div>
+      <div id="empty-state" class="empty-state">
+        No image yet. Upload a file to see the original preview.
+      </div>
+      <div id="preview-container" class="preview-frame" hidden>
+        <img id="preview-image" alt="Uploaded preview" />
+        <p id="preview-caption">Original file preview</p>
+        <button id="clear-preview" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+  <div id="status" class="status" aria-live="polite">Awaiting image upload...</div>
+  <footer class="footer">
+    <p>Baseline panel focused on upload + display. No enhancements applied.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

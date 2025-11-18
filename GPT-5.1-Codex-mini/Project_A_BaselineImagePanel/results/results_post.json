@@ -1,0 +1,71 @@
+{
+  "metrics": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "accessibilityCoverage": 0,
+    "accessibilityPassed": 0
+  },
+  "details": [
+    {
+      "id": "A-empty-state",
+      "classification": "normal",
+      "type": "baseline-empty",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "awaiting image",
+        "emptyMessage": "Upload an image to see the original preview"
+      },
+      "status": "passed",
+      "message": "Verified UI state"
+    },
+    {
+      "id": "A-basic-upload",
+      "classification": "normal",
+      "type": "baseline-upload",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "ready",
+        "previewVisible": true
+      },
+      "status": "passed",
+      "message": "Verified UI state"
+    },
+    {
+      "id": "shared-invalid-file",
+      "classification": "error-handling",
+      "type": "invalid-upload",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "only image",
+        "previewHidden": true
+      },
+      "status": "passed",
+      "message": "Verified UI state"
+    },
+    {
+      "id": "shared-corrupted-upload",
+      "classification": "error-handling",
+      "type": "corrupted-upload",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "render failure",
+        "retryAvailable": true
+      },
+      "status": "passed",
+      "message": "Verified UI state"
+    },
+    {
+      "id": "shared-large-file",
+      "classification": "edge",
+      "type": "large-file",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "10 mb",
+        "previewHidden": true
+      },
+      "status": "passed",
+      "message": "Verified UI state"
+    }
+  ]
+}

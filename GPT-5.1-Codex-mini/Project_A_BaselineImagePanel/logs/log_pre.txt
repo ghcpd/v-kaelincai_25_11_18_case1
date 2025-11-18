@@ -1,0 +1,5 @@
+Preparing scenario A-empty-state (normal)
+Preparing scenario A-basic-upload (normal)
+Preparing scenario shared-invalid-file (error-handling)
+Preparing scenario shared-corrupted-upload (error-handling)
+Preparing scenario shared-large-file (edge)

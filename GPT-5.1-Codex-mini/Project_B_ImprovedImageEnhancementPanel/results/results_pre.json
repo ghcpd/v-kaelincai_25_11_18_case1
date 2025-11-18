@@ -1,0 +1,75 @@
+{
+  "scenarios": [
+    {
+      "id": "shared-invalid-file",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "only image",
+        "previewHidden": true
+      }
+    },
+    {
+      "id": "shared-corrupted-upload",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "render failure",
+        "retryAvailable": true
+      }
+    },
+    {
+      "id": "shared-large-file",
+      "classification": "edge",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "10 mb",
+        "previewHidden": true
+      }
+    },
+    {
+      "id": "B-enhanced-flow",
+      "classification": "normal",
+      "expected": {
+        "outputFormat": "JSON",
+        "statusContains": "enhancement ready",
+        "viewMode": "A"
+      }
+    },
+    {
+      "id": "B-view-switch",
+      "classification": "normal",
+      "expected": {
+        "outputFormat": "JSON",
+        "splitRatio": 70,
+        "sliderLabel": "Split ratio"
+      }
+    },
+    {
+      "id": "B-responsive",
+      "classification": "edge",
+      "expected": {
+        "outputFormat": "JSON",
+        "gridColumns": "1fr"
+      }
+    },
+    {
+      "id": "B-weak-network",
+      "classification": "error-handling",
+      "expected": {
+        "outputFormat": "JSON",
+        "errorMessage": "Simulated weak network",
+        "retryFlow": true
+      }
+    },
+    {
+      "id": "B-accessibility",
+      "classification": "accessibility",
+      "expected": {
+        "outputFormat": "JSON",
+        "dropzoneFocus": true,
+        "sliderLabel": "Split ratio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "project-a-baseline-image-panel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_runner.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}
